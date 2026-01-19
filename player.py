@@ -1,0 +1,27 @@
+import pygame
+from constants import PLAYER_RADIUS, LINE_WIDTH
+from circleshape import CircleShape
+
+white = (255, 255, 255) # player draw color
+
+class Player(CircleShape):  # creating the player character, Child of CircleShape
+    def __init__(self, x, y, radius):       # Player_Radius from constants
+        super().__init__(x, y, radius)  # Player input
+        self.radius = radius
+        self.rotation = 0
+
+    # in the Player class
+    def triangle(self):
+        forward = pygame.Vector2(0, 1).rotate(self.rotation)
+        right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
+        a = self.position + forward * self.radius
+        b = self.position - forward * self.radius - right
+        c = self.position - forward * self.radius + right
+        return [a, b, c]
+    
+    def draw(self, screen):       
+        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+        
+
+
+      

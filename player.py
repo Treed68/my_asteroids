@@ -31,15 +31,15 @@ class Player(CircleShape):  # creating the player character, Child of CircleShap
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
-                return self.rotate(-dt)
+                self.rotate(-dt)
         if keys[pygame.K_d]:
-                return self.rotate(dt)
+                self.rotate(dt)
         if keys[pygame.K_w]:
-                return self.move(dt)
+                self.move(dt)
         if keys[pygame.K_s]:
-                return self.move(-dt)
+                self.move(-dt)
         if keys[pygame.K_SPACE]:
-                return self.shoot()
+                self.shoot()
     
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
